@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12121a">
+<meta name="description" content="Tamar Al-Tahan’s software engineering experience at AMD, OmniVision, and Cisco, illustrated through interactive hardware studies.">
+<title>Tamar Al-Tahan — Software Engineer</title>
+<style>:root{color-scheme:dark;--bg:#12121a;--text:#f2eff6;--muted:#bdbbc9;--faint:#92909f;--line:#393844;--violet:#c0a9ff;--sans:"Segoe UI",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif;--mono:Consolas,"Courier New",monospace;--pad:clamp(20px,5.8vw,104px);font:100%/1.5 var(--sans)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--text)}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:2px solid var(--violet);outline-offset:4px}.skip{position:fixed;left:12px;top:-60px;background:white;color:black;padding:9px;z-index:30}.skip:focus{top:10px}
+header{position:sticky;top:0;z-index:10;background:#12121afa;border-bottom:1px solid var(--line)}.bar,main,footer{max-width:1580px;margin:auto}.bar,footer{display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);height:72px}.brand,nav{display:flex;align-items:center}.brand{gap:12px;text-decoration:none;font-size:15px;font-weight:600}.mark{width:32px;height:32px;display:grid;place-items:center;background:#cfbcff;color:#21182c;font:italic bold 23px/1 var(--serif);border-radius:6px;letter-spacing:-2px;padding-right:3px}.bar nav{gap:clamp(16px,3vw,40px)}.bar nav a,footer a{color:#d5d1df;text-decoration:none;font-size:14px}.bar nav a:hover,footer a:hover{color:var(--violet)}.bar nav a span{color:var(--faint);font-size:12px}
+main{padding-inline:var(--pad)}.hero{display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:3%;padding:clamp(42px,6.2vw,96px) 0 clamp(40px,6vw,90px)}.eyebrow,.date,.stage-top,.stage-bottom,.hero-figure figcaption,.section-title>span,.timeline a,.cover-tag,.place{font-family:var(--mono)}.eyebrow{display:flex;align-items:center;gap:11px;margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#cebbff}.eyebrow i{width:25px;height:1px;background:currentColor}h1,h2,h3,p,figure{margin:0}h1{font:normal clamp(75px,8.2vw,137px)/.92 var(--serif);letter-spacing:-.07em;margin:24px 0}h1 em{font-weight:400;color:#ceb9ff}.intro{font-size:clamp(17px,1.38vw,22px);line-height:1.55;color:#d1cdd9;max-width:360px}.action{display:inline-flex;align-items:center;gap:24px;background:#d4c3ff;color:#211a2b;font-weight:600;text-decoration:none;border-radius:6px;padding:12px 17px;margin-top:28px;font-size:15px}.action:hover{background:#e4d8ff}.action span{font-size:18px}
+.hero-figure{min-width:0}.render,.stage-frame{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 53% 50%,#393342 0%,#25232e 53%,#1a1a23 92%);border:1px solid #47424f;border-radius:8px}.render{aspect-ratio:1.51}.render:after,.stage-frame:after{content:"";position:absolute;pointer-events:none;inset:12px;background:linear-gradient(#81798d,#81798d) left top/11px 1px,linear-gradient(#81798d,#81798d) left top/1px 11px,linear-gradient(#81798d,#81798d) right bottom/11px 1px,linear-gradient(#81798d,#81798d) right bottom/1px 11px;background-repeat:no-repeat}.render canvas,.stage-frame canvas{position:absolute;inset:0;width:100%;height:100%}.cover-tag{position:absolute;right:6%;top:11%;display:flex;gap:7px;align-items:center;color:#dbcaff;font-size:11px;letter-spacing:.1em}.cover-tag span{width:17px;height:1px;background:#b3a0da}.hero-figure figcaption,.section-title,.stage-top,.stage-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px}.hero-figure figcaption{padding-top:10px;color:#a7a3b2;font-size:12px}.hero-figure figcaption span:first-child{color:#d6d1e1}
+.section-title{border-top:1px solid var(--line);padding:25px 0 28px}.section-title>span{color:var(--faint);font-size:13px}.journey{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,105px);align-items:start;position:relative}.stage{position:sticky;top:calc(72px + 4vh);padding-bottom:15px}.stage-frame{height:clamp(265px,48vh,550px)}.stage-top,.stage-bottom{position:absolute;left:6%;right:6%;color:#d7d1e2;font-size:12px}.stage-top{top:6.5%;text-transform:uppercase;letter-spacing:.12em}.stage-top span+span{color:#b5aecc}.stage-bottom{bottom:6.5%}.phases{display:flex;gap:4px}.phases i{width:15px;height:2px;background:#67616f}.phases i.on{background:var(--tone,#cab5ff)}.timeline{display:flex;justify-content:space-between;gap:12px;margin-top:17px}.timeline a{position:relative;padding-top:8px;color:var(--faint);font-size:13px;text-decoration:none;border-top:2px solid var(--line);flex:1}.timeline a[aria-current]{color:var(--tone,#c8b3ff);border-color:currentColor}
+article{padding:10px 0 clamp(52px,11vh,150px);scroll-margin-top:24px;min-height:88vh}article+article{padding-top:36px;border-top:1px solid var(--line)}.date{color:var(--accent);font-size:13px}h2{font:normal clamp(42px,4.5vw,78px)/1.1 var(--serif);letter-spacing:-.055em;margin:9px 0 8px}.position{font-size:19px}.place{color:var(--faint);font-size:13px;margin-top:4px}ul{padding:0;margin:28px 0 0;list-style:none}li{font-size:16px;line-height:1.65;color:var(--muted);padding:11px 0 11px 18px;position:relative;border-top:1px solid #33323e}li:before{content:"";position:absolute;left:0;top:23px;background:var(--accent);width:5px;height:1px}li a{color:#ddd2fb}.credentials{border-block:1px solid var(--line);padding:42px 0 48px;display:grid;grid-template-columns:1fr 1fr;gap:7%}h3{font:normal clamp(24px,2.6vw,38px)/1.2 var(--serif);letter-spacing:-.035em;margin:14px 0 10px}.credentials div>p:last-child{color:var(--muted);line-height:1.7}footer{color:var(--faint);font-size:14px}
+@media(max-width:760px){html{scroll-padding-top:62px}.bar{height:56px}.bar nav{gap:15px}.brand>span+span{display:none}.hero{grid-template-columns:1fr;gap:25px;padding:36px 0}.hero-text{position:relative}h1{font-size:clamp(60px,12vw,88px);margin:16px 0}.intro{font-size:17px;max-width:430px}.action{margin-top:18px}.render{aspect-ratio:1.72}.journey{display:block}.stage{top:56px;background:var(--bg);padding:6px 0 10px;z-index:3}.stage-frame{height:clamp(140px,24svh,245px)}.timeline{margin-top:6px}.timeline a{padding-top:3px}.stage-top,.stage-bottom{font-size:11px}.stage-top{top:8%}.stage-bottom{bottom:8%}article,article+article{scroll-margin-top:calc(clamp(140px,24svh,245px) + 55px);padding-top:18px;min-height:66svh}article+article{padding-top:25px}.section-title{padding:18px 0}.credentials{grid-template-columns:1fr;gap:28px;padding:32px 0}.hero-figure figcaption{font-size:11px}li{font-size:16px}h2{font-size:45px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,.hero-figure,.stage,.action,footer,.section-title>span{display:none}body{background:white;color:black}.hero,.journey,.credentials{display:block;padding:0}main{padding:0}.hero h1{font-size:35px;margin:0}.hero h1 br{display:none}.hero h1 em:before{content:" "}.hero h1 em,.date,.eyebrow,.intro,.position,.place,li,.credentials div>p{color:#222!important}article,article+article{min-height:0;padding:8px 0}h2{font-size:24px}li{font-size:11px;padding:2px 0}ul{margin:5px 0}.credentials h3{font-size:17px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#experience">Skip to experience</a>
+<header><div class="bar"><a class="brand" href="#top" aria-label="Tamar Al-Tahan, home"><span class="mark" aria-hidden="true">ta.</span><span>Tamar Al-Tahan</span></a><nav aria-label="Main"><a href="#experience">Experience</a><a href="https://github.com/tamaraltahan">GitHub <span aria-hidden="true">↗</span></a><a href="mailto:tamaraltahan@gmail.com">Email <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="top">
+<section class="hero">
+<div class="hero-text"><p class="eyebrow"><i></i>Software engineer</p><h1>Tamar<br><em>Al-Tahan.</em></h1><p class="intro">I build tools for benchmarking, profiling, and testing software at scale.</p><a class="action" href="#experience">Explore my work <span aria-hidden="true">↓</span></a></div>
+<figure class="hero-figure"><div class="render"><canvas id="cover" role="img" aria-label="Isometric cutaway of an eight-GPU server tray, with one accelerator highlighted in violet."></canvas><div class="cover-tag" aria-hidden="true"><span></span> MI355X</div></div><figcaption><span>AMD Instinct MI355X</span><span>Eight-GPU system study</span></figcaption></figure>
+</section>
+<div class="section-title" id="experience"><p class="eyebrow"><i></i>Experience</p><span>2022 — Present</span></div>
+<div class="journey">
+<div class="stage" aria-label="Animated experience timeline">
+<div class="stage-frame"><canvas id="scene" role="img" aria-label="Scroll-driven illustrations of an AMD server rack, a camera simulation, and a network mesh."></canvas><div class="stage-top"><span id="scene-title">AMD</span><span id="scene-meta">Compute</span></div><div class="stage-bottom"><span id="scene-caption">MI355X server rack</span><span class="phases" aria-hidden="true"><i></i><i></i><i></i></span></div></div>
+<nav class="timeline" aria-label="Jump to employer"><a href="#amd" aria-current="step">AMD</a><a href="#omnivision">OmniVision</a><a href="#cisco">Cisco</a></nav>
+</div>
+<div class="chapters">
+<article id="amd" style="--accent:#bbadff"><p class="date">Sep 2025 — Present</p><h2>AMD</h2><p class="position">Software Development Engineer</p><p class="place">Santa Clara, CA</p>
+<ul><li>Built and extended GitHub Actions CI/CD for benchmarking, profiling, and submission workflows across three GPU platforms, including Slurm clusters of up to 32 GPUs. Added post-run summaries and a queryable S3 archive.</li><li>Built an HTML trace visualizer for GPU profiler CSVs. Used it to identify a Llama 3 backward-pass fusion opportunity: three kernels on NVIDIA versus five on AMD.</li><li>Designed a GEMM benchmarking and tuning workflow across hipBLASLt, cuBLASLt, AITER, and CUTLASS. One optimization cut end-to-end training time by about 1.5%.</li><li>Consolidated five MLPerf Training v6.1 workloads into one submission package, made validation failures block submission, and verified the reproduction guide on hardware. Co-authored <a href="https://rocm.blogs.amd.com/blog/author/tamar-al-tahan.html">two ROCm technical posts</a>.</li><li>Debugged multi-node RDMA and Slurm failures, fixed a leaked credential, and updated container security scanning.</li></ul></article>
+<article id="omnivision" style="--accent:#81d8c5"><p class="date">Oct 2024 — Apr 2025</p><h2>OmniVision</h2><p class="position">Simulation Software Engineering Intern</p><p class="place">San Jose, CA</p><ul><li>Helped port a CPU-based simulation platform to CUDA C++, enabling real-time GPU image rendering.</li><li>Implemented Light Flicker Mitigation with dynamic channel selection to improve HDR stability under pulsing light.</li><li>Built an OpenCV demo that rendered test frames through fisheye lens configurations to simulate the camera’s view.</li><li>Helped write the platform’s first tests, debugged the simulator, added features, and began an object-oriented refactor.</li></ul></article>
+<article id="cisco" style="--accent:#89bbf2"><p class="date">Jun 2022 — Mar 2023</p><h2>Cisco Systems</h2><p class="position">Software Engineer</p><p class="place">San Jose, CA</p><ul><li>Wrote Python test scripts with pyATS to automate configuration and feature tests on Cisco IoT routers, including the IR1101.</li></ul></article>
+</div></div>
+<section class="credentials" aria-label="Skills and education"><div><p class="eyebrow"><i></i>Skills</p><h3>Languages &amp; tools</h3><p>Python, C++, CUDA/HIP, Bash, GitHub Actions, Slurm, Docker, Linux, RDMA, S3, Grafana, ROCm, PyTorch, PyTorch Profiler, hipBLASLt, cuBLASLt, CUTLASS, OpenCV</p></div><div><p class="eyebrow"><i></i>Education</p><h3>B.S. in Computer Science</h3><p>California State University, San Bernardino<br>December 2021</p></div></section>
+</main><footer><span>Tamar Al-Tahan</span><a href="#top">Back to top ↑</a></footer>
+<script>(() => {
+  'use strict';
+  const cover = document.querySelector('#cover');
+  const scene = document.querySelector('#scene');
+  const roles = [...document.querySelectorAll('.chapters article')];
+  const links = [...document.querySelectorAll('.timeline a')];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b,v));
+  const mix = (a,b,t) => a+(b-a)*t;
+  function smooth(a,b,x) { const t=clamp((x-a)/(b-a)); return t*t*(3-2*t); }
+  const accents=['#bea1ff','#7debd1','#8ac0ff'];
+  const silver=['#acacb6','#666876','#40414f'];
+  const dark=['#494957','#30303e','#22232f'];
+  const violet=['#bb9bfa','#7c58b3','#5b417e'];
+  const titles=['AMD','OmniVision','Cisco'];
+  const categories=['Compute','Simulation','Networking'];
+  const captions=[['MI355X server rack','Eight-GPU compute tray','MI355X accelerator detail'],['Camera input','Frame transport','GPU simulation'],['Network topology','Packet routing','Connected mesh']];
+  // Orthographic projection shared by all three illustrations. Z is height above the board.
+  function view(canvas, span, target=[0,0,0], yCenter=.51) {
+    const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+    if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
+    const c=canvas.getContext('2d');
+    c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+    const k=Math.min(w/span,h/(span*.65));
+    function p(x,y,z=0){x-=target[0];y-=target[1];z-=target[2];return [w*.5+(x-y)*.875*k,h*yCenter+((x+y)*.405-z)*k];}
+    function line(a,b,color,width=1){c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineWidth=width;c.strokeStyle=color;c.stroke();}
+    function path(points,fill,stroke,width=.7){c.beginPath();points.forEach((v,i)=>i?c.lineTo(...v):c.moveTo(...v));c.closePath();if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke();}}
+    function box(x,y,z,dx,dy,dz,pal,edge='#191922') {
+      const X=x+dx,Y=y+dy,Z=z+dz;
+      path([p(x,Y,z),p(X,Y,z),p(X,Y,Z),p(x,Y,Z)],pal[1],edge);
+      path([p(X,y,z),p(X,Y,z),p(X,Y,Z),p(X,y,Z)],pal[2],edge);
+      path([p(x,y,Z),p(X,y,Z),p(X,Y,Z),p(x,Y,Z)],pal[0],edge);
+    }
+    function wire(a,b,col,width=1){line(p(...a),p(...b),col,width);}
+    function dot(pt,r,color){c.beginPath();c.arc(...p(...pt),r,0,Math.PI*2);c.fillStyle=color;c.fill();}
+    function floor(z){for(let i=-12;i<=12;i++){wire([i,-12,z],[i,12,z],'#c5b3ed10',.6);wire([-12,i,z],[12,i,z],'#c5b3ed10',.6);}}
+    return {c,k,p,box,wire,path,dot,floor,w,h};
+  }
+  function moduleGPU(v,x,y,z,active,detail=0) {
+    const {box,wire,dot}=v, colors=active?violet:silver;
+    box(x,y,z,1.65,1.65,.10,active?['#8e71bb','#664a84','#4b385e']:['#565a64','#303541','#252936']);
+    box(x+.13,y+.18,z+.11,1.39,1.28,.15,dark);
+    // Parallel heatsink fins, interposer, fastening points and side contacts.
+    for(let j=0;j<12;j++)box(x+.19+j*.11,y+.20,z+.25,.051,1.22,.15,colors);
+    for(let j=0;j<4;j++)dot([x+(j%2?1.55:.09),y+(j<2?.09:1.55),z+.12],Math.max(.75,v.k*.022),'#cbc6d1');
+    for(let j=0;j<10;j++)wire([x+.25+j*.12,y+1.48,z+.115],[x+.25+j*.12,y+1.60,z+.115],'#cfb789',Math.max(.5,v.k*.018));
+    if(active){box(x+.41,y+.52,z+.405,.80,.54,.025,['#383044','#31233f','#211e2b']);wire([x+.53,y+.81,z+.436],[x+1.08,y+.81,z+.436],'#f1dcff',Math.max(1,v.k*.04));
+      if(detail>.2)wire([x+.53,y+.91,z+.436],[x+.90,y+.91,z+.436],'#c39fe9',1);}
+  }
+  const gpuX=2.1,gpuY=.36;
+  function tray(v,z,lift,detail=0) {
+    const {box,wire,dot}=v;
+    box(-4.35,-2.5,z,8.7,5,.27,silver);
+    box(-4.21,-2.36,z+.28,8.42,4.72,.08,['#41404d','#24242e','#252631']);
+    for(let i=0;i<31;i++){const x=-4.05+i*.267;wire([x,-2.2,z+.37],[x,2.2,z+.37],'#89809944',.7);}
+    for(let j=0;j<13;j++){const y=-2.19+j*.343;wire([-4.06,y,z+.37],[4.06,y,z+.37],'#a491b73c',.65);}
+    box(-4.33,-2.5,z+.28,8.66,.13,.33,silver);
+    for(let j=0;j<2;j++)for(let i=0;i<4;i++){let x=-3.9+i*2,y=-1.85+j*2.21;const active=i===3&&j===1;
+      if(active&&lift>.08){for(const dx of [0,1.65])for(const dy of [0,1.65])wire([x+dx,y+dy,z+.38],[x+dx,y+dy,z+.38+lift],'#bda3ee70',.85);}
+      moduleGPU(v,x,y,z+.38+(active?lift:0),active,detail);}
+    box(-4.35,2.37,z+.22,8.70,.18,.40,['#93939e','#535360','#424351']);
+    for(let i=0;i<26;i++)wire([-4.08+i*.32,2.554,z+.30],[-4.08+i*.32+.13,2.554,z+.51],'#20212b',1.8);
+    for(const x of [-4.13,3.66]){box(x,2.52,z+.25,.43,.15,.19,dark);dot([x+.2,2.68,z+.32],1.3,'#c8c3cb');}
+    for(let i=0;i<17;i++)wire([4.356,-2.24+i*.253,z+.07],[4.356,-2.14+i*.253,z+.20],'#2b2c38',1.3);
+  }
+  function rack(v,open) {
+    const {box,wire,dot}=v;
+    box(-4.55,-2.65,-2.58,9.10,5.26,.25,dark);
+    box(-4.55,-2.65,-2.35,9.10,.22,5.4,dark);
+    for(const x of [-4.55,4.31])box(x,-2.65,-2.38,.22,5.2,5.44,dark);
+    for(let i=0;i<8;i++){if(i===4)continue;let z=-2.25+i*.62;box(-4.3,-2.45,z,8.6,4.94,.46,silver);
+      for(let j=0;j<24;j++)wire([-3.91+j*.28,2.50,z+.11],[-3.83+j*.28,2.50,z+.32],'#30303b',1.5);
+      dot([3.42,2.51,z+.21],1.55,i%2?'#a3baaf':'#aa99be');}
+    box(-4.55,-2.67,2.98+open*.8,9.10,5.3,.18,silver);
+  }
+  function amd(canvas,t,hero=false) {
+    if(hero){const v=view(canvas,13.15,[0,0,.48],.53);v.floor(-.6);tray(v,0,1.75,.4);return;}
+    const separate=smooth(.07,.49,t), zoom=smooth(.50,.96,t);
+    const lift=mix(.04,1.1,smooth(.38,.76,t));
+    const v=view(canvas,mix(mix(15,13,separate),4.55,zoom),[mix(0,gpuX+.84,zoom),mix(-.8,gpuY+.82,zoom),mix(.32,1.82,zoom)],.51);v.floor(-2.8);
+    if(separate<1){v.c.save();v.c.globalAlpha=1-separate;/* chassis recedes while the selected drawer is pulled out */v.c.translate(v.k*separate*2.8,-v.k*separate*1.7);rack(v,separate);v.c.restore();}
+    v.c.save();v.c.translate(-v.k*(1-separate)*.18,v.k*(1-separate)*.12);tray(v,.16,lift,zoom);v.c.restore();
+  }
+  function camera(v,x,y,z){
+    const {box,path,p}=v;box(x,y,z,2.55,2.17,1.76,silver);box(x+.17,y+.2,z+1.76,1.75,1.46,.16,dark);
+    for(let i=0;i<10;i++)v.wire([x+.28+i*.16,y+.39,z+1.93],[x+.28+i*.16,y+1.43,z+1.93],'#aaa9b6',1);
+    for(let j=0;j<5;j++){let faceY=y+2.18+j*.15, r=.82-j*.035;
+      let ring=(scale)=>Array.from({length:48},(_,i)=>{let a=i*Math.PI/24;return p(x+1.27+r*scale*Math.cos(a),faceY,z+.91+r*scale*Math.sin(a));});
+      path(ring(1),['#393b47','#858594','#333945','#72717e','#273c40'][j],'#151924',1);
+      if(j===4){path(ring(.72),'#446866','#8ab7ac',1);path(ring(.47),'#174345','#558d87',1);path(ring(.22),'#11282d','#76bcac',.65);}}
+  }
+  function packet(v,a,b,t,color,r=2){const u=((t%1)+1)%1;v.dot(a.map((s,i)=>mix(s,b[i],u)),r,color);}
+  function ov(canvas,t,time) {
+    const v=view(canvas,14,[0,.1,.52],.52);v.floor(-.4);
+    const a=[-1.7,-.20,.54],b=[2.3,-.20,.54];for(let j=0;j<4;j++){const A=[a[0],a[1]+j*.27,a[2]],B=[b[0],b[1]+j*.27,b[2]];v.wire(A,B,'#65b6a588',1.1);packet(v,A,B,t*1.7+time*.22+j*.22,'#b9fbe8',2.3);}
+    camera(v,-4.1,-.8,0);v.box(1.65,-1.62,0,3.45,2.95,.18,['#58746f','#344d4c','#283b40']);moduleGPU(v,2.37,-.98,.19,false);for(let j=0;j<8;j++)v.box(1.83+j*.35,1.22,.03,.18,.24,.09,['#c8b789','#a59374','#645d4e']);
+    for(let j=0;j<3;j++){let x=-1.35+j*1.25;v.path([v.p(x,-.75,.45),v.p(x,.87,.45),v.p(x,.87,1.50),v.p(x,-.75,1.50)],'#81e6d313','#80d8c677',1);}
+  }
+  function cisco(canvas,t,time) {
+    const v=view(canvas,13,[0,.15,.28],.53);v.floor(-.30);
+    const nodes=[[-3.8,-1.1],[-1,-2.9],[2,-2.15],[-2.3,1.45],[.2,.05],[3.7,.2],[1.7,2.6]];
+    const edges=[[0,1],[0,3],[0,4],[1,2],[1,4],[2,4],[2,5],[3,4],[3,6],[4,5],[4,6],[5,6]];
+    edges.forEach(([i,j],k)=>{let a=[...nodes[i],.13],b=[...nodes[j],.13];let strong=k%3===Math.min(2,Math.floor(t*3));v.wire(a,b,strong?'#9dc9ff':'#7398bc70',strong?1.7:.9);if(strong)packet(v,a,b,time*.25+t*2+k*.27,'#d9eaff',2.4);});
+    [...nodes].sort((a,b)=>a[0]+a[1]-b[0]-b[1]).forEach(([x,y])=>{v.box(x-.53,y-.34,.18,1.06,.68,.30,silver);for(let i=0;i<4;i++)v.box(x-.40+i*.20,y+.34,.25,.13,.025,.09,dark);v.dot([x+.39,y+.36,.37],1.3,'#94cfff');});
+  }
+  const draw=[amd,ov,cisco];let visible=true,queued=0,last=0,cachedCover='',active=-1,phase=-1;
+  function update(now,force=false){
+    const w=cover.clientWidth,h=cover.clientHeight,coverKey=[w,h,devicePixelRatio].join('/');
+    if(cachedCover!==coverKey){amd(cover,0,true);cachedCover=coverKey;}
+    const mobile=innerWidth<=760,rect=scene.getBoundingClientRect(),anchor=mobile?rect.bottom+Math.min(145,innerHeight*.16):innerHeight*.48;
+    const tops=roles.map(n=>n.getBoundingClientRect().top);let id=0;for(let i=1;i<tops.length;i++){if(tops[i]<=anchor)id=i;}
+    const chapter=roles[id].getBoundingClientRect(), start=mobile?rect.bottom+60:innerHeight*.62;
+    const t=clamp((start-chapter.top)/Math.max(1,chapter.height-(mobile?50:innerHeight*.13)));
+    const stage=motion.matches?(id===0?.53:.55):t;
+    if(rect.bottom>0 && rect.top<innerHeight || force){if(id===0)amd(scene,stage);else draw[id](scene,stage,motion.matches?0:now*.001);}
+    const step=Math.min(2,Math.floor(stage*3));
+    if(active!==id||phase!==step){document.querySelector('#scene-title').textContent=titles[id];document.querySelector('#scene-meta').textContent=categories[id];document.querySelector('#scene-caption').textContent=captions[id][step];document.querySelector('.stage').style.setProperty('--tone',accents[id]);links.forEach((a,i)=>{if(id===i)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');});document.querySelectorAll('.phases i').forEach((e,i)=>e.classList.toggle('on',i<=step));active=id;phase=step;}
+    return id>0 && rect.bottom>0 && rect.top<innerHeight && !motion.matches;
+  }
+  function frame(now){queued=0;if(!visible)return;if(now-last<32){schedule();return;}last=now;if(update(now))schedule();}
+  function schedule(){if(!queued&&visible)queued=requestAnimationFrame(frame);}
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);motion.addEventListener('change',schedule);
+  document.addEventListener('visibilitychange',()=>{visible=!document.hidden;schedule();});new ResizeObserver(schedule).observe(scene);
+  update(0,true);schedule();
+})();
+</script></body></html>
