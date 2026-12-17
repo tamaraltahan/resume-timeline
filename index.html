@@ -26,7 +26,7 @@ article{padding:10px 0 clamp(52px,11vh,150px);scroll-margin-top:24px;min-height:
 <div class="hero-text"><p class="eyebrow"><i></i>Software engineer</p><h1>Tamar<br><em>Al-Tahan.</em></h1><p class="intro">I build tools for benchmarking, profiling, and testing software at scale.</p><a class="action" href="#experience">Explore my work <span aria-hidden="true">↓</span></a></div>
 <figure class="hero-figure"><div class="render"><canvas id="cover" role="img" aria-label="Isometric cutaway of an eight-GPU server tray, with one accelerator highlighted in violet."></canvas><div class="cover-tag" aria-hidden="true"><span></span> MI355X</div></div><figcaption><span>AMD Instinct MI355X</span><span>Eight-GPU system study</span></figcaption></figure>
 </section>
-<div class="section-title" id="experience"><p class="eyebrow"><i></i>Experience</p><span>2025 — Present</span></div>
+<div class="section-title" id="experience"><p class="eyebrow"><i></i>Experience</p><span>2022 — Present</span></div>
 <div class="journey">
 <div class="stage" aria-label="Animated experience timeline">
 <div class="stage-frame"><canvas id="scene" role="img" aria-label="Scroll-driven illustrations of an AMD server rack, a camera simulation, and a network mesh."></canvas><div class="stage-top"><span id="scene-title">AMD</span><span id="scene-meta">Compute</span></div><div class="stage-bottom"><span id="scene-caption">MI355X server rack</span><span class="phases" aria-hidden="true"><i></i><i></i><i></i></span></div></div>
@@ -115,11 +115,52 @@ article{padding:10px 0 clamp(52px,11vh,150px);scroll-margin-top:24px;min-height:
       dot([3.42,2.51,z+.21],1.55,i%2?'#a3baaf':'#aa99be');}
     box(-4.55,-2.67,2.98+open*.8,9.10,5.3,.18,silver);
   }
-  function amd(canvas,t,hero=false) {
+  const amdBase = document.createElement('canvas');
+  let baseKey = '';
+  function amd(canvas,t,hero=false,time=0) {
     if(hero){const v=view(canvas,13.15,[0,0,.48],.53);v.floor(-.6);tray(v,0,1.75,.4);return;}
     const separate=smooth(.07,.49,t), zoom=smooth(.50,.96,t);
     const lift=mix(.04,1.1,smooth(.38,.76,t));
-    const v=view(canvas,mix(mix(15,13,separate),4.55,zoom),[mix(0,gpuX+.84,zoom),mix(-.8,gpuY+.82,zoom),mix(.32,1.82,zoom)],.51);v.floor(-2.8);
+    const v=view(canvas,mix(mix(15,13,separate),4.55,zoom),[mix(0,gpuX+.84,zoom),mix(-.8,gpuY+.82,zoom),mix(.32,1.82,zoom)],.51);
+    const key = [t,v.w,v.h,canvas.width,canvas.height].join('/');
+    if (key !== baseKey) {
+      drawChassis(v,separate,lift,zoom);
+      amdBase.width = canvas.width;
+      amdBase.height = canvas.height;
+      amdBase.getContext('2d').drawImage(canvas,0,0);
+      baseKey = key;
+    } else {
+      v.c.drawImage(amdBase,0,0,v.w,v.h);
+    }
+    if (motion.matches) return;
+    v.c.save();
+    v.c.translate(-v.k*(1-separate)*.18,v.k*(1-separate)*.12);
+    const z = .16 + .38 + lift + .41;
+    const pulse = (1 + Math.sin(time * 2.4)) / 2;
+    v.c.shadowColor = '#c697ff';
+    v.c.shadowBlur = 5 + pulse * 8;
+    v.c.globalAlpha = .4 + pulse * .6;
+    v.wire([gpuX+.53,gpuY+.81,z+.026],[gpuX+1.08,gpuY+.81,z+.026],'#fff2ff',Math.max(2,v.k*.045));
+    // Light travels along the exposed ends of the cooling fins.
+    for (let i=0;i<12;i++) {
+      const x = gpuX + .215 + i*.11;
+      const distance = ((time*.36 - i*.048) % 1 + 1) % 1;
+      v.c.globalAlpha = .95 * Math.exp(-distance*7);
+      for (const [start,end] of [[.20,.50],[1.08,1.42]]) {
+        v.wire([x,gpuY+start,z],[x,gpuY+end,z],'#f0ddff',Math.max(1.5,v.k*.043));
+      }
+    }
+    v.c.globalAlpha = .85;
+    for (let lane=0;lane<3;lane++) {
+      const y = 2.07 + lane*.105;
+      const a = [-4,y,.54], b = [3.82,y,.54];
+      v.wire(a,b,'#ad80f955',1);
+      packet(v,a,b,time*.24 + lane*.31,'#e6d2ff',Math.max(1.5,v.k*.034));
+    }
+    v.c.restore();
+  }
+  function drawChassis(v,separate,lift,zoom) {
+    v.floor(-2.8);
     if(separate<1){v.c.save();v.c.globalAlpha=1-separate;/* chassis recedes while the selected drawer is pulled out */v.c.translate(v.k*separate*2.8,-v.k*separate*1.7);rack(v,separate);v.c.restore();}
     v.c.save();v.c.translate(-v.k*(1-separate)*.18,v.k*(1-separate)*.12);tray(v,.16,lift,zoom);v.c.restore();
   }
@@ -154,10 +195,10 @@ article{padding:10px 0 clamp(52px,11vh,150px);scroll-margin-top:24px;min-height:
     const chapter=roles[id].getBoundingClientRect(), start=mobile?rect.bottom+60:innerHeight*.62;
     const t=clamp((start-chapter.top)/Math.max(1,chapter.height-(mobile?50:innerHeight*.13)));
     const stage=motion.matches?(id===0?.53:.55):t;
-    if(rect.bottom>0 && rect.top<innerHeight || force){if(id===0)amd(scene,stage);else draw[id](scene,stage,motion.matches?0:now*.001);}
+    if(rect.bottom>0 && rect.top<innerHeight || force){if(id===0)amd(scene,stage,false,now*.001);else draw[id](scene,stage,motion.matches?0:now*.001);}
     const step=Math.min(2,Math.floor(stage*3));
     if(active!==id||phase!==step){document.querySelector('#scene-title').textContent=titles[id];document.querySelector('#scene-meta').textContent=categories[id];document.querySelector('#scene-caption').textContent=captions[id][step];document.querySelector('.stage').style.setProperty('--tone',accents[id]);links.forEach((a,i)=>{if(id===i)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');});document.querySelectorAll('.phases i').forEach((e,i)=>e.classList.toggle('on',i<=step));active=id;phase=step;}
-    return id>0 && rect.bottom>0 && rect.top<innerHeight && !motion.matches;
+    return rect.bottom>0 && rect.top<innerHeight && !motion.matches;
   }
   function frame(now){queued=0;if(!visible)return;if(now-last<32){schedule();return;}last=now;if(update(now))schedule();}
   function schedule(){if(!queued&&visible)queued=requestAnimationFrame(frame);}
